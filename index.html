@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown Blog Engine • Day 51</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar">
+        <div class="logo">
+          <div class="logo__badge">MD</div>
+          <div>
+            <p class="logo__eyebrow">Day 51 · 100 Days of Code</p>
+            <h1>Markdown Blog Engine</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" id="toggleTheme">Toggle theme</button>
+          <button class="btn primary" id="saveDraft">Save draft</button>
+        </div>
+      </header>
+
+      <section class="insights">
+        <article>
+          <p class="label">Drafts</p>
+          <p class="value">12</p>
+          <span class="trend">Last saved 2h ago</span>
+        </article>
+        <article>
+          <p class="label">Published</p>
+          <p class="value">48</p>
+          <span class="trend positive">+3 this week</span>
+        </article>
+        <article>
+          <p class="label">Subscribers</p>
+          <p class="value">2.4K</p>
+          <span class="trend neutral">+56 today</span>
+        </article>
+        <article>
+          <p class="label">Review queue</p>
+          <p class="value">4</p>
+          <span class="trend warning">Needs attention</span>
+        </article>
+      </section>
+
+      <main class="workspace">
+        <section class="editor-panel">
+          <header class="panel-header">
+            <div>
+              <p class="panel-eyebrow">Live editor</p>
+              <h2>Markdown</h2>
+            </div>
+            <div class="panel-actions">
+              <button class="btn icon" id="formatMarkdown" title="Prettify">
+                <span>⌘K</span>
+              </button>
+              <button class="btn icon" id="insertImage" title="Insert image">
+                <span>🖼️</span>
+              </button>
+            </div>
+          </header>
+          <div class="meta-grid">
+            <label>
+              <span>Title</span>
+              <input type="text" id="postTitle" placeholder="A better markdown engine" />
+            </label>
+            <label>
+              <span>Slug</span>
+              <input type="text" id="postSlug" placeholder="markdown-engine" />
+            </label>
+            <label>
+              <span>Tags</span>
+              <input type="text" id="postTags" placeholder="markdown, ui, devtools" />
+            </label>
+            <label>
+              <span>Status</span>
+              <select id="postStatus">
+                <option value="draft">Draft</option>
+                <option value="review">Review</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="published">Published</option>
+              </select>
+            </label>
+          </div>
+          <textarea
+            id="markdownInput"
+            spellcheck="false"
+            placeholder="# Hello world\n\nStart writing your post in markdown…"
+          ></textarea>
+        </section>
+
+        <section class="preview-panel">
+          <header class="panel-header">
+            <div>
+              <p class="panel-eyebrow">Preview</p>
+              <h2>Rendered output</h2>
+            </div>
+            <div class="panel-actions">
+              <button class="btn ghost" id="downloadMarkdown">Export .md</button>
+            </div>
+          </header>
+          <article class="preview" id="previewOutput">
+            <h1>Welcome to the Markdown Blog Engine</h1>
+            <p>
+              Start typing on the left to see your post render in real-time. This engine
+              supports Github-flavored markdown, syntax highlighting, and custom embeds.
+            </p>
+            <h2>Features</h2>
+            <ul>
+              <li>Front-matter injection</li>
+              <li>Smart typography</li>
+              <li>One-click publishing</li>
+            </ul>
+            <blockquote>
+              “Content design is best when your writing tool fades into the background.”
+            </blockquote>
+          </article>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card queue">
+            <header>
+              <h3>Review queue</h3>
+              <button class="btn ghost small">View all</button>
+            </header>
+            <ul>
+              <li>
+                <p>State of CSS 2025</p>
+                <span>Pending edits · 4h ago</span>
+              </li>
+              <li>
+                <p>Designing pro writing tools</p>
+                <span>Needs quotes · 6h ago</span>
+              </li>
+              <li>
+                <p>When Markdown meets AI</p>
+                <span>Awaiting approval · Yesterday</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card templates">
+            <header>
+              <h3>Templates</h3>
+            </header>
+            <div class="template-grid">
+              <button class="template" data-template="release">
+                <span>Release notes</span>
+                <small>Structure launch updates.</small>
+              </button>
+              <button class="template" data-template="guide">
+                <span>Guide</span>
+                <small>Step-by-step walkthrough.</small>
+              </button>
+              <button class="template" data-template="interview">
+                <span>Interview</span>
+                <small>Spotlight your guests.</small>
+              </button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
